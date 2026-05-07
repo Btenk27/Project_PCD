@@ -10,7 +10,7 @@ def apply_watershed(original_image, binary_image):
     kernel = np.ones((3, 3), np.uint8)
     sure_bg = cv2.dilate(binary_image, kernel, iterations=3)
 
-    # Distance transform
+    # Transformasi jarak untuk menemukan foreground
     dist_transform = cv2.distanceTransform(binary_image, cv2.DIST_L2, 5)
 
     # Foreground

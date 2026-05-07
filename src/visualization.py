@@ -1,10 +1,15 @@
+import matplotlib
+matplotlib.use("TkAgg")
+
 import cv2
 import matplotlib.pyplot as plt
 
+from pathlib import Path
 
-# Menampilkan gambar tunggal
+# MENAMPILKAN SATU GAMBAR
 
 def show_image(title, image, cmap='gray'):
+
     plt.figure(figsize=(6, 6))
 
     if len(image.shape) == 3:
@@ -15,12 +20,20 @@ def show_image(title, image, cmap='gray'):
 
     plt.title(title)
     plt.axis('off')
+
     plt.show()
 
 
-# Menampilkan seluruh tahapan
+# MENAMPILKAN SELURUH PIPELINE
 
-def show_pipeline(original, gray, gaussian, threshold, morphology, watershed):
+def show_pipeline(
+    original,
+    gray,
+    gaussian,
+    threshold,
+    morphology,
+    watershed
+):
 
     plt.figure(figsize=(15, 10))
 
@@ -43,6 +56,7 @@ def show_pipeline(original, gray, gaussian, threshold, morphology, watershed):
     ]
 
     for i in range(len(images)):
+
         plt.subplot(2, 3, i + 1)
 
         if len(images[i].shape) == 3:
@@ -56,3 +70,16 @@ def show_pipeline(original, gray, gaussian, threshold, morphology, watershed):
 
     plt.tight_layout()
     plt.show()
+
+
+
+def save_image(output_path, image):
+
+    # Membuat folder jika belum ada
+    output_path.parent.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    # Simpan gambar
+    cv2.imwrite(str(output_path), image)
